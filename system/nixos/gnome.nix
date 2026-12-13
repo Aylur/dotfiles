@@ -10,9 +10,6 @@
     ];
 
     gnome.excludePackages = with pkgs; [
-      # gnome-text-editor
-      # gnome-console
-      gnome-photos
       gnome-tour
       gnome-connections
       snapshot
@@ -37,10 +34,10 @@
     ];
   };
 
-  programs.kdeconnect = {
-    enable = true;
-    package = pkgs.gnomeExtensions.gsconnect;
-  };
+  # programs.kdeconnect = {
+  #   enable = true;
+  #   package = pkgs.gnomeExtensions.gsconnect;
+  # };
 
   services = {
     desktopManager.gnome.enable = true;

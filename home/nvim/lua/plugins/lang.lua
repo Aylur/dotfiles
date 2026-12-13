@@ -59,7 +59,7 @@ require("conform").setup({
             args = { "--stdin" },
             stdin = true,
             -- luafmt looks for .luafmt.toml upwards from cwd when reading stdin
-            cwd = function (_, ctx) return ctx.dirname end,
+            cwd = |_, ctx| -> ctx.dirname,
         },
     },
     formatters_by_ft = {

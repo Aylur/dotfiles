@@ -1,13 +1,6 @@
 inputs: {
   programs.chromium.enable = true;
 
-  home.file = {
-    ".mozilla/firefox/default/chrome/firefox-gnome-theme" = {
-      source = inputs.inputs.firefox-gnome-theme;
-    };
-  };
-
-  # TODO: migrate to XDG
   # xdg.configFile = {
   #   "mozilla/firefox/default/chrome/firefox-gnome-theme" = {
   #     source = inputs.inputs.firefox-gnome-theme;
@@ -16,8 +9,7 @@ inputs: {
 
   programs.firefox = {
     enable = true;
-    # configPath = "${inputs.config.xdg.configHome}/mozilla/firefox";
-    configPath = "${inputs.config.home.homeDirectory}/.mozilla/firefox";
+    configPath = "${inputs.config.xdg.configHome}/mozilla/firefox";
     profiles.default = {
       name = "Default";
       settings = {
@@ -31,13 +23,14 @@ inputs: {
         "gnomeTheme.normalWidthTabs" = false;
         "gnomeTheme.tabsAsHeaderbar" = false;
         "browser.fullscreen.autohide" = false;
+        "browser.tabs.splitView.enabled" = false;
       };
-      userChrome = ''
-        @import "firefox-gnome-theme/userChrome.css";
-      '';
-      userContent = ''
-        @import "firefox-gnome-theme/userContent.css";
-      '';
+      # userChrome = ''
+      #   @import "firefox-gnome-theme/userChrome.css";
+      # '';
+      # userContent = ''
+      #   @import "firefox-gnome-theme/userContent.css";
+      # '';
     };
   };
 }

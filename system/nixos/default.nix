@@ -5,18 +5,18 @@ inputs.nixpkgs.lib.nixosSystem {
   modules = [
     ({pkgs, ...}: {
       imports = [
-        inputs.solaar.nixosModules.default
         inputs.home-manager.nixosModules.home-manager
         /etc/nixos/hardware-configuration.nix
-        ./asus.nix
+        # ./asus.nix
         ./audio.nix
         ./niri.nix
         ./locale.nix
         ./system.nix
+        ./gnome.nix
       ];
 
       # logi MX keyboard & mice
-      services.solaar.enable = true;
+      programs.solaar.enable = true;
 
       # printing
       services = {

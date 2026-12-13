@@ -26,8 +26,6 @@ in {
     "nushell/autoload/vendor.nu".text = let
       scripts = "${pkgs.nu_scripts}/share/nu_scripts";
     in ''
-      source ${scripts}/custom-completions/git/git-completions.nu
-      source ${scripts}/custom-completions/nix/nix-completions.nu
       source ${scripts}/modules/formats/from-env.nu
       source ${scripts}/modules/formats/to-ini.nu
     '';

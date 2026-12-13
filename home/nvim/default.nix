@@ -75,7 +75,7 @@
   ];
 
   linuxBins = with pkgs;
-    if stdenv.isDarwin
+    if stdenv.hostPlatform.isDarwin
     then []
     else [
       # vala

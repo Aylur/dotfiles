@@ -99,6 +99,8 @@ in {
     pkgs.lazygit
     pkgs.btop
     pkgs.libnotify
+    pkgs.unzip
+    pkgs.openssl
 
     # music
     pkgs.yabridge

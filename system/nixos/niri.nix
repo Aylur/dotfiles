@@ -28,6 +28,8 @@ in {
     astal.notifd
     astal.brightness
 
+    pkgs.xwayland-satellite
+
     pkgs.morewaita-icon-theme
     pkgs.qogir-icon-theme
     pkgs.nerd-fonts.ubuntu
@@ -96,7 +98,7 @@ in {
       }
     '';
   in {
-    enable = true;
+    # enable = true;
     settings.default_session.command = ''
       ${dbus-run-session} ${niri} --config ${niri-greeter-conf}
     '';

@@ -7,10 +7,6 @@ cursor {
     hide-after-inactive-ms 10000
 }
 
-switch-events {
-    lid-close { spawn "marble" "system" "lockscreen"; }
-}
-
 input {
     keyboard {
         xkb {
