@@ -2,6 +2,10 @@
 
 let dir = $env.CURRENT_FILE | path dirname
 
+def set [name: string, value: string] {
+    tmux set -g $name $value
+}
+
 def status [name: string, ...args: string] {
     printf "#(%s %s)" $"($dir)/status/($name).nu" ($args | str join " ")
 }
@@ -48,19 +52,19 @@ let status_right = strjoin "  " (match (uname | get operating-system) {
     ]
 })
 
-tmux set -g @main_accent                 blue
-tmux set -g theme                        terminal
-tmux set -g window-status-current-format $window_current
-tmux set -g pane-active-border           fg=black
-tmux set -g pane-border-style            fg=black
-tmux set -g status-style                 bg=default,fg=default
-tmux set -g status-position              bottom
-tmux set -g status-right-length          0
-tmux set -g status-left                  $status_left
-tmux set -g status-right                 $status_right
-tmux set -g status-justify               left
-tmux set -g window-status-current-style  default
-tmux set -g window-status-format         $window_format
-tmux set -g window-status-current-format $window_current
-tmux set -g window-status-separator      " "
-tmux set -g automatic-rename-format      "#{b:pane_current_path}#{?@agent,,:#{pane_current_command}}"
+set @main_accent                  blue
+set theme                         terminal
+set window-status-current-format  $window_current
+set pane-active-border            fg=black
+set pane-border-style             fg=black
+set status-style                  bg=default,fg=default
+set status-position               bottom
+set status-right-length           0
+set status-left                   $status_left
+set status-right                  $status_right
+set status-justify                left
+set window-status-current-style   default
+set window-status-format          $window_format
+set window-status-current-format  $window_current
+set window-status-separator       " "
+set automatic-rename-format       "#{b:pane_current_path}#{?@agent,,:#{pane_current_command}}"
