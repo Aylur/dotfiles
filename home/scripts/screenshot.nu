@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
 # Dependencies:
-# - libnotify: notify-send
+# - astal-notifd
 # - slurp: slurp
 # - wayshot: wayshot
 # - swappy: swappy
@@ -19,20 +19,20 @@ def main [
     mkdir $SCREENSHOTS
 
     if $full {
-        wayshot -f $TARGET
+        wayshot $TARGET --silent
     } else {
-        wayshot -f $TARGET -s (slurp)
+        wayshot $TARGET -g (slurp) --silent
     }
 
     open $TARGET | wl-copy
 
-    let res = (notify-send
-        -a "Screenshot"
+    let res = (astal-notifd notify
+        -n "Screenshot"
         -i "image-x-generic-symbolic"
-        -h $"string:image-path:($TARGET)"
-        -A "file=Show in Files"
-        -A "view=View"
-        -A "edit=Edit"
+        -I $TARGET
+        -a "file=Show in Files"
+        -a "view=View"
+        -a "edit=Edit"
         "Screenshot Taken"
         $TARGET
     )

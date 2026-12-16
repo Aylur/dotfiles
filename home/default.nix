@@ -11,8 +11,6 @@ in {
   imports = [
     ./home-manager/browser.nix
     ./home-manager/dconf.nix
-    ./home-manager/distrobox.nix
-    ./home-manager/ghostty.nix
     ./home-manager/packages.nix
   ];
 
@@ -20,7 +18,8 @@ in {
     "environment.d/env.conf".source = ln "home/env.conf";
     "tmux".source = ln "home/tmux";
     "nvim".source = ln "home/nvim";
-    "niri".source = ln "home/niri";
+    "umbriel".source = ln "home/umbriel";
+    "ghostty".source = ln "home/ghostty";
     "nushell/config.nu".source = ln "home/nushell/config.nu";
 
     "nushell/autoload/vendor.nu".text = let
@@ -56,6 +55,25 @@ in {
     };
   };
 
+  home.file = {
+    ".local/bin/lorem".source = ln "home/scripts/lorem.nu";
+    ".local/bin/screenshot".source = ln "/home/scripts/screenshot.nu";
+    ".local/bin/blocks".source = ln "/home/scripts/blocks.nu";
+    ".local/bin/gjsx".source = ln "/home/scripts/gjsx.nu";
+
+    ".local/share/flatpak/overrides/global".text = let
+      dirs = [
+        "/nix/store:ro"
+        "xdg-config/gtk-3.0:ro"
+        "xdg-config/gtk-4.0:ro"
+        "${config.xdg.dataHome}/icons:ro"
+      ];
+    in ''
+      [Context]
+      filesystems=${builtins.concatStringsSep ";" dirs}
+    '';
+  };
+
   xdg.desktopEntries = {
     "nvim" = {
       name = "NeoVim";
@@ -70,25 +88,5 @@ in {
       name = "Vim";
       noDisplay = true;
     };
-  };
-
-  home.file = {
-    ".local/bin/lorem".source = ./scripts/lorem.nu;
-    ".local/bin/screenshot".source = ./scripts/screenshot.nu;
-    ".local/bin/blocks".source = ./scripts/blocks.nu;
-    ".local/bin/gjsx".source = ./scripts/gjsx.nu;
-    ".local/bin/box".source = ./scripts/box.nu;
-
-    ".local/share/flatpak/overrides/global".text = let
-      dirs = [
-        "/nix/store:ro"
-        "xdg-config/gtk-3.0:ro"
-        "xdg-config/gtk-4.0:ro"
-        "${config.xdg.dataHome}/icons:ro"
-      ];
-    in ''
-      [Context]
-      filesystems=${builtins.concatStringsSep ";" dirs}
-    '';
   };
 }

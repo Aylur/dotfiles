@@ -71,8 +71,6 @@ in {
 
     # dev
     pkgs.nodejs_24
-    pkgs.bun
-    pkgs.deno
     pkgs.esbuild
     pkgs.pnpm
     pkgs.yarn
@@ -98,7 +96,6 @@ in {
     pkgs.lazydocker
     pkgs.lazygit
     pkgs.btop
-    pkgs.libnotify
     pkgs.unzip
     pkgs.openssl
 
@@ -106,19 +103,6 @@ in {
     pkgs.yabridge
     pkgs.yabridgectl
     pkgs.wine-staging
-
-    # themes
-    pkgs.adw-gtk3
-    pkgs.yaru-theme
-
-    # icons
-    pkgs.qogir-icon-theme
-    pkgs.morewaita-icon-theme
-    pkgs.papirus-icon-theme
-
-    # fonts
-    pkgs.nerd-fonts.caskaydia-cove
-    pkgs.nerd-fonts.ubuntu
 
     # apps
     (pkgs.mpv.override {scripts = [pkgs.mpvScripts.mpris];})

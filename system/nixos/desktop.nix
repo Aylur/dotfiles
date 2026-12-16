@@ -8,7 +8,9 @@
   astal = inputs.astal.packages.${system};
   marble = inputs.marble.packages.${system};
 in {
-  programs.niri.enable = true;
+  imports = [inputs.umbriel.nixosModules.default];
+
+  programs.umbriel.enable = true;
   programs.kdeconnect.enable = true;
 
   services.logind.settings.Login = {
@@ -28,15 +30,15 @@ in {
     astal.notifd
     astal.brightness
 
-    pkgs.xwayland-satellite
-
-    pkgs.morewaita-icon-theme
+    pkgs.adw-gtk3
     pkgs.qogir-icon-theme
+    pkgs.morewaita-icon-theme
+    pkgs.nerd-fonts.caskaydia-cove
     pkgs.nerd-fonts.ubuntu
 
+    pkgs.ghostty
+    pkgs.xwayland-satellite
     pkgs.glib # gdbus
-    pkgs.brightnessctl
-    pkgs.pulseaudio # pactl
     pkgs.slurp
     pkgs.wayshot
     pkgs.wl-clipboard
@@ -73,7 +75,7 @@ in {
     };
   };
 
-  systemd.user.services.niri = {
+  systemd.user.services.umbriel = {
     wants = ["marble.service"];
   };
 
@@ -107,27 +109,24 @@ in {
   systemd.services.marble-greeter-wallpapers = {
     wantedBy = ["greetd.service"];
     before = ["greetd.service"];
-    serviceConfig = {Type = "oneshot";};
-    script = let
-      wp =
-        pkgs.writers.writeNu "wp"
-        #nu
-        ''
-          let rundir = "/run/marble-greeter"
-          mkdir $rundir
-          chown greeter:greeter $rundir
+    serviceConfig.Type = "oneshot";
+    script = "${pkgs.writers.writeNu "wp"
+      # nu
+      ''
+        let rundir = "/run/marble-greeter"
+        mkdir $rundir
+        chown greeter:greeter $rundir
 
-          for home in (ls /home | where type == dir | get name) {
-            let background = ($home | path join ".config" "background")
+        for home in (ls /home | where type == dir | get name) {
+          let background = ($home | path join ".config" "background")
 
-            if ($background | path exists) {
-              let name = ($home | path basename)
-              let target = $"($rundir)/($name)"
-              cp $background $target
-              chown greeter:greeter $target
-            }
+          if ($background | path exists) {
+            let name = ($home | path basename)
+            let target = $"($rundir)/($name)"
+            cp $background $target
+            chown greeter:greeter $target
           }
-        '';
-    in "${wp}";
+        }
+      ''}";
   };
 }

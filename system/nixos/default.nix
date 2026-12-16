@@ -8,15 +8,19 @@ inputs.nixpkgs.lib.nixosSystem {
         inputs.home-manager.nixosModules.home-manager
         /etc/nixos/hardware-configuration.nix
         # ./asus.nix
+        ./desktop.nix
         ./audio.nix
-        ./niri.nix
+        ./desktop.nix
         ./locale.nix
         ./system.nix
         ./gnome.nix
       ];
 
       # logi MX keyboard & mice
-      programs.solaar.enable = true;
+      programs.solaar = {
+        enable = true;
+        userService.enable = true;
+      };
 
       # printing
       services = {

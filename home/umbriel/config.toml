@@ -1,0 +1,152 @@
+[layout]
+mode = "dwindle"
+gap = 8
+struts = { top = 1 }
+
+[layout.stacking]
+drop_zones = true
+drop_zone_actions = { top = "maximize", bottom = "none" }
+
+[layout.dwindle]
+preserve_split = true
+new_toward_cursor = true
+
+[keybinds]
+"Mod+Return" = "spawn ghostty"
+"Mod+R" = "spawn marble launcher"
+"Mod+W" = "spawn firefox"
+"Mod+E" = "spawn nautilus"
+"Mod+O" = "overview-toggle spread"
+
+"Print" = "spawn screenshot"
+"XF86PowerOff" = { action = "spawn marble system poweroff" }
+
+# Brightness
+"XF86MonBrightnessUp" = { action = "spawn astal-brightness set +5%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn astal-brightness set 5%-", allow_when_locked = true }
+"XF86KbdBrightnessUp" = { action = "spawn astal-brightness set -s leds set +1", allow_when_locked = true }
+"XF86KbdBrightnessDown" = { action = "spawn astal-brightness set -s leds set 1-", allow_when_locked = true }
+
+# Volume
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+
+# Media
+"XF86AudioPlay" = { action = "spawn astal-mpris play-pause", allow_when_locked = true }
+"XF86AudioStop" = { action = "spawn astal-mpris pause", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn astal-mpris pause", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn astal-mpris previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn astal-mpris next", allow_when_locked = true }
+
+# Window managegement
+"Alt+Q" = "window-close"
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+F" = "window-toggle-floating"
+"Mod+G" = "window-toggle-fullscreen"
+"Mod+Shift+H" = "window-move-left"
+"Mod+Shift+L" = "window-move-right"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Right" = "window-set-region right"
+"Mod+Left" = "window-set-region left"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# Scratchpad
+"Mod+Shift+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = "window-restore-from-scratchpad"
+"Alt+Tab" = "window-focus-next"
+"Alt+Shift+Tab" = "window-focus-previous"
+
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 0
+action = "overview-toggle"
+
+[input.keyboard]
+numlock_toggle = true
+layout = "us,hu"
+options = "grp:win_space_toggle"
+
+[input.focus]
+follows_mouse = "always"
+
+[input.cursor]
+theme = "Qogir-Dark"
+
+[appearance]
+border_width = 0
+corner_radius = 15
+drag_opacity = 1.0
+
+[appearance.blur]
+radius = 3
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 1
+offset_y = 1
+
+[overview]
+zoom = 0.75
+
+[input.touchpad]
+natural_scroll = true
+
+[input.touchpad.gestures.three_finger]
+down = "overview_spread"
+up = "overview"
+left = "workspaces"
+right = "workspaces"
+
+[colors]
+backdrop = "#090909FF"
+shadow = "#0E0E0E99"
+
+[colors.overview]
+background_tint = "#323232"
+workspace_background = "#000000"
+badge = "#50A4E7"
+
+[[window_rule]]
+default_floating = true
+
+[[window_rule]]
+match.is_floating = false
+shadow = false
+corner_radius = 13
+
+[[window_rule]]
+match.is_floating = true
+corner_radius = 15
+border_width = 1
+border_color_focused = "#343438FF"
+border_color_unfocused = "#28282CFF"
+
